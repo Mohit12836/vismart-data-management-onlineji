@@ -1,0 +1,31 @@
+# Secrets, credentials and local environments
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+!docs/**
+
+# Private exports, backups and sample customer data
+exports/
+backups/
+dumps/
+*.sql.gz
+*.dump
+*.bak
+*.csv
+*.xlsx
+*.xlsm
+*.zip
+
+# OS, editor and Python cache
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/

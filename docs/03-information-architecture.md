@@ -18,7 +18,7 @@ Category list/details; field builder; validation; conditional visibility; previe
 Knowledge articles, research, FAQs, policies and technical docs. AI Resources contains Skills, Prompts, SOPs/Playbooks, Tool Registry, Templates, Training Examples, Evaluation Cases and Resource Maps. It is a library/governance area, not an agent runner.
 
 ## Document Library and Governance
-Collections, tags, metadata, preview, versions, linked records, classification, processing state and retention. Governance contains users, service accounts, roles, permissions, policies, audit, retention, backup and restore.
+Collections, canonical tags, metadata, preview, versions, linked records, classification, processing state, `LegalHold` and retention. Governance contains users, service accounts, roles, permissions, classification matrix, policies, audit, `RetentionPolicy`, `LegalHold`, `PrivacyRequest` (DSR), `QualityRule`/`QualityWaiver`, backup, scrubber reports and restore.
 
 ## Journeys
 Create record: choose category → dynamic form → attach source → validate → draft → review → approve/activate.

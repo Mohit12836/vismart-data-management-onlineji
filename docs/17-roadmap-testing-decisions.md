@@ -1,33 +1,41 @@
 # 17 — Roadmap, Testing and Open Decisions
 ## Phases and exit gates
-0 Product clarification: approve scope, exclusions, roles, initial categories, wireframes, ERD and hosting spike. Exit: owner approves.
-1 Foundation: auth, app shell, DB migrations, audit and permissions. Exit: safe authenticated access.
-2 Categories/records: category manager, schema versioning, custom fields, CRUD, history, relations. Exit: owner configures categories without code.
-3 Knowledge/AI resources: knowledge, skills, prompts, SOPs, tool references, linking/versioning. Exit: review/publish lifecycle works.
-4 Documents/search: private storage, metadata, versions, extraction, keyword and permission-aware search. Exit: secure discovery.
-5 Quality/governance: validation, duplicate review, verification, lifecycle, granular policies. Exit: auditable governance.
-6 Import/export/reliability: CSV/XLSX, controlled export, backups, restore drill, monitoring. Exit: recovery tested.
-7 AI assistance: extraction/tagging suggestions, semantic search, drafting and evaluation. Exit: security/accuracy/cost tests pass.
-8 API integration: REST, service accounts, optional webhooks, consumer contract tests. Exit: no direct DB coupling.
+- **Phase 0 — Product clarification (current):** approve scope, exclusions, roles, initial categories, classification matrix, KPI targets, wireframes, ERD, hosting spike and Open Decisions below. **Exit:** owner approves & `python3 scripts/validate_docs.py` passes.
+- **Phase 1 — Foundation:** auth, `Workspace` isolation (`workspace_id` + RLS readiness), app shell, DB migrations, reference seed data, `AuditEvent` (non-PII allowlist), RBAC & `acl_epoch` foundation. **Exit:** safe authenticated access + zero unauthorized leaks.
+- **Phase 2 — Categories & records:** category manager, `SchemaVersion`, all 24 canonical field types, CRUD, `public_ref`, optimistic locking (`ETag`/`If-Match`), `RecordVersion`, `Tag`/`Taxonomy`, `RecordRelation` (with DAG checks). **Exit:** owner configures categories without code; concurrent edits return `409 Conflict`.
+- **Phase 3 — Knowledge & AI resources:** `KnowledgeItem`, `Skill`, `PromptTemplate`, `SOP`, `ToolReference` (secret refs only), `ResourcePin` version pinning, review/publish lifecycle, auto secret scan. **Exit:** review/publish works with zero silent drift.
+- **Phase 4 — Documents, lineage & search:** private object storage, magic-byte check, scan, `DocumentVersion`, OCR/`CitationAnchor`, field-level `SourceReference`, `LineageEdge`, Unicode/Devanagari permission-first search with synchronous `acl_epoch` revocation. **Exit:** secure discovery + instant revocation tested.
+- **Phase 5 — Quality, privacy & governance:** `QualityRule`/`QualityIssue`/`QualityWaiver`, verification + auto-invalidation, canonicalization/merge/`AliasRedirect`/unmerge, `RetentionPolicy`, `LegalHold`, `PrivacyRequest` (DSR) & classification enforcement matrix. **Exit:** auditable governance & privacy propagation verified.
+- **Phase 6 — Import/export & reliability:** CSV/XLSX import (encoding, date locale, formula guard, two-pass links, dry-run, `BatchOperation` undo), safe revocable export, DB↔S3 manifest backups, WORM lock, reconciliation scrubber, isolated restore drill + erasure replay. **Exit:** recovery meets approved RPO/RTO.
+- **Phase 7 — AI assistance:** extraction/tagging suggestions, semantic search (`EmbeddingRecord`), drafting and `EvaluationCase` suite. **Exit:** security/accuracy/injection/leakage/cost tests pass.
+- **Phase 8 — API integration:** `/api/v1`, OpenAPI 3.1, `ServiceAccount` scopes, signed webhooks, consumer contract tests. **Exit:** zero direct DB coupling.
 
-## Testing
-Unit: validators, policy decisions, transitions. Integration: DB, storage, queue, API. UI: journeys/accessibility. Security: IDOR, auth bypass, upload handling, secret leakage, injection. Import: malformed rows, duplicates, retry/idempotency. Search: relevance and leakage. AI: source fidelity, prompt injection, output validation. Recovery: DB/files restore. Performance: realistic record volumes.
+## Comprehensive test matrix
+- **Unit:** validators (24 field types, cross-field rules, currency precision, E.164, Devanagari), policy decisions, lifecycle guards, DAG cycle detection, canonicalization, formula neutralization.
+- **Integration:** DB constraints/RLS, `ON DELETE RESTRICT`, `EntityFileLink`, optimistic locking (`409`), `IdempotencyKey`, queue retries, DB↔S3 manifest sync, `acl_epoch` synchronous revocation.
+- **UI & Accessibility:** dynamic forms, `409` conflict diff dialog, keyboard flows, contrast, screen-reader tables, mobile responsiveness.
+- **Security & Privacy:** IDOR, cross-workspace leakage, auth bypass, magic-byte spoofing, zip/macro rejection, secret leakage in prompts/logs/audit, SQL/XSS/formula injection, DSR 7-layer erasure + tombstone replay, `LegalHold` block tests.
+- **Import/Export:** malformed rows, UTF-8/BOM/Hindi text, `DD/MM` vs `MM/DD`, merged cells, two-pass links, duplicate upsert, idempotent retry, batch undo, export link revocation.
+- **Search & AI:** relevance, zero restricted snippet leaks, instant revocation on ACL downgrade, citation anchor accuracy, prompt injection, hallucination & output-schema validation.
+- **Recovery & Performance:** full isolated DB+S3 restore drill, orphan/checksum scrubber, realistic record/file volume benchmarks.
 
 ## Release checklist
-Acceptance criteria pass; migrations reviewed; API/UI authorization tested; no secrets in source/logs; backup verified; monitoring enabled; docs updated; owner sign-off recorded.
+Acceptance criteria pass; migrations & rollbacks reviewed; API/UI authorization tested; zero secrets in source/logs/audit; classification matrix verified; WORM backup & restore drill recorded; monitoring & alerts active; `python3 scripts/validate_docs.py` exits `0`; docs updated; owner sign-off recorded.
 
-## Open decisions — owner approval required
-1 Backend: FastAPI or NestJS?
-2 Built-in auth or external identity provider?
-3 Single or multiple workspaces initially?
-4 Initial categories and fields?
-5 Classification and retention durations?
-6 Hosting region and backup location?
-7 RPO/RTO?
-8 Required file formats?
-9 AI providers allowed for private data?
-10 Semantic search in MVP or later?
-11 Who approves categories, skills and prompts?
-12 Expected users, records, files and average size?
+## Open decisions — owner approval required before Phase 1 coding
+1. Backend: FastAPI (Python) or NestJS (TypeScript)?
+2. Built-in auth or external identity provider (SSO/OAuth)?
+3. Single or multiple workspaces initially? *(Note: `workspace_id` is in the model from Day 1 regardless.)*
+4. Initial categories, `public_ref` prefixes and starter fields?
+5. Classification rules sign-off & retention durations per category?
+6. Hosting region & separate immutable (WORM) backup location?
+7. Target RPO / RTO and Data Quality KPI targets?
+8. Required file formats & max upload/import/export limits?
+9. Allowed AI providers for `Internal`/`Confidential` data (confirm `Restricted` stays blocked)?
+10. Semantic search in MVP or Phase 7?
+11. Approvers for schemas, categories, skills, prompts, merges and `QualityWaiver`?
+12. Expected users, records, files and average file size?
+13. Default workspace locale (`en-IN` vs `hi-IN`) & required translation languages?
+14. Currency rounding/FX source if multi-currency pricing comparisons are enabled?
 
-Work one phase at a time. Explain simply, show examples, obtain owner approval, then implement. Never call a feature complete until code and tests pass.
+Work one phase at a time. Explain simply, show examples, obtain owner approval, then implement. Never call a feature complete until code and automated tests pass.

@@ -1,19 +1,35 @@
 # Glossary
-- Record: structured item stored under a category.
-- Category: configurable classification with its own schema.
-- Schema: fields and validation rules for a category.
-- Knowledge item: governed information article/reference.
-- Skill: reusable capability specification covering inputs, steps, outputs, dependencies and tests.
-- Prompt template: reusable instructions with declared variables and constraints.
-- SOP/Playbook: approved procedure and quality checklist.
-- Tool reference: metadata about a tool; not credentials.
-- Verification: human-reviewed decision supported by evidence.
-- Provenance: where information came from and how it changed.
-- Lifecycle: permitted statuses and transitions.
-- Audit event: append-only security-relevant action record.
-- Soft delete: reversible deletion marker subject to policy.
-- RPO: maximum acceptable data-loss window.
-- RTO: maximum acceptable recovery duration.
-- Semantic search: meaning-based retrieval; similarity is not proof.
-- Service account: non-human integration identity.
-- AI principal: AI runtime identity governed by explicit permissions.
+- **Record:** structured item stored under a category.
+- **Category:** configurable classification with its own schema, lifecycle, retention and access defaults.
+- **Schema:** versioned fields, types, validation rules and conditional visibility for a category.
+- **Workspace:** logical isolation boundary (`workspace_id`) separating data, policies and indexes; enforced even when running a single workspace initially.
+- **Public reference ID:** human-readable unique key (e.g., `VEND-2026-000142`), separate from internal immutable UUID.
+- **Knowledge item:** governed information article/reference.
+- **Skill:** reusable capability specification covering inputs, steps, outputs, dependencies and tests.
+- **Prompt template:** reusable instructions with declared variables and constraints.
+- **SOP/Playbook:** approved procedure and quality checklist.
+- **Tool reference:** metadata about a tool; never plaintext credentials.
+- **Version pinning:** locking a published resource (e.g., Skill) to exact versions of linked resources so updates never silently change approved behavior.
+- **Verification:** human-reviewed decision supported by evidence; automatically downgraded to `Needs Review` on material edit or invalidated source.
+- **Provenance:** where each item/field value came from and how it changed.
+- **Lineage:** chain connecting source documents, derived OCR/AI extractions, approved fields and search/vector indexes.
+- **Citation anchor:** exact location inside a source version (page, section, offset or row/column) supporting a claim or AI answer.
+- **Lifecycle:** permitted statuses and transitions.
+- **Optimistic locking:** preventing silent overwrites during concurrent edits using `version_number` / `ETag` (`If-Match`).
+- **Survivorship rule:** explicit rule deciding which field value survives when merging duplicate records.
+- **Alias redirect:** mapping from a merged/retired UUID or public reference to the surviving record so old links do not break.
+- **Tag / Taxonomy:** controlled, canonical vocabulary preventing duplicate labels (e.g., `vendor` vs `vendors`).
+- **Quality waiver:** time-bound, approved exception for a known quality issue with mandatory reason and expiry.
+- **Retention policy:** rule defining how long data is kept, when the clock starts, and what happens on expiry.
+- **Legal hold:** override lock that freezes deletion/disposal of covered records and files until released.
+- **DSAR / DSR:** Data Subject Access/Correction/Erasure request under applicable privacy laws (e.g., India DPDP Act, GDPR).
+- **Crypto-shredding:** destroying encryption keys for sensitive data/backups so erased personal data becomes permanently unreadable.
+- **Formula injection:** spreadsheet attack where imported/exported text starting with `=`, `+`, `-`, `@`, tab or CR runs as a formula.
+- **WORM backup:** Write-Once-Read-Many immutable backup protected against accidental deletion or ransomware.
+- **Audit event:** append-only security-relevant action record containing only non-PII safe diff summaries.
+- **Soft delete:** reversible deletion marker subject to policy and cascade rules.
+- **RPO:** maximum acceptable data-loss window.
+- **RTO:** maximum acceptable recovery duration.
+- **Semantic search:** meaning-based retrieval; similarity is not proof.
+- **Service account:** non-human integration identity.
+- **AI principal:** AI runtime identity governed by explicit permissions.

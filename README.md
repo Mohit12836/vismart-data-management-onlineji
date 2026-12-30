@@ -1,7 +1,7 @@
 # VISMART Data Management System
-Standalone product specification · Version 1.0 · 30 Dec 2026
+Standalone product specification · Version 1.1 · 30 Dec 2026
 
-This repository documents a standalone Data Management System (DMS). It manages structured records, categories/schemas, documents, knowledge, reusable AI skills, prompts, SOPs, tool references, verification, data quality, permissions, audit, import/export, search, backup and APIs.
+This repository documents a standalone Data Management System (DMS). It manages structured records, categories/schemas, documents, knowledge, reusable AI skills, prompts, SOPs, tool references, verification, data quality, permissions, privacy, retention, audit, import/export, search, backup, automated guardrails and APIs.
 
 **Boundary:** This is NOT the Business Management System, CRM, finance/accounting, marketing/social publishing, order/project execution, workflow automation builder or AI-agent orchestration runtime. Those are separate products and may integrate later through documented APIs. DMS stores and governs AI resources; it does not dispatch agents or execute delegated work.
 
@@ -23,7 +23,15 @@ This repository documents a standalone Data Management System (DMS). It manages 
 - [15 AI boundaries](docs/15-ai-assistance-boundaries.md)
 - [16 API contract](docs/16-api-integration-contract.md)
 - [17 Roadmap and testing](docs/17-roadmap-testing-decisions.md)
+- [18 Automation and error prevention](docs/18-automation-and-error-prevention.md)
 - [Glossary](GLOSSARY.md)
 - [Contribution rules](CONTRIBUTING.md)
 
-These are planning specifications, not a claim that the software is implemented. Mark requirements Proposed, Approved, In Development, Implemented, Deferred or Deprecated. Build one phase at a time and obtain owner approval before moving forward.
+## Automated Specification Check
+Run the zero-dependency validator before committing any documentation change:
+```bash
+python3 scripts/validate_docs.py
+```
+It checks broken links, duplicate/malformed `FR-###` IDs, missing status labels, field-type drift between Docs 02 and 07, README doc index parity, and accidental secret patterns.
+
+These are planning specifications, not a claim that the software is implemented. Mark requirements `Proposed`, `Approved`, `In Development`, `Implemented`, `Deferred` or `Deprecated`. Build one phase at a time and obtain owner approval before moving forward.

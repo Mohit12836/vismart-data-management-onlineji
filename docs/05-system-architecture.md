@@ -17,12 +17,12 @@ Start as a modular monolith with clean domain boundaries. Split services only wh
 Frontend Next.js/React + TypeScript. Backend choose one: FastAPI/Python or NestJS/TypeScript after a vertical-slice spike. PostgreSQL; S3-compatible storage; Redis/queue only when needed; containers; TLS; automated backups. Do not build two backend stacks simultaneously.
 
 ## Data boundaries and flows
-Database stores structured records/metadata. Object storage holds files. Secrets belong in a secret manager, never ordinary records. Search indexes/embeddings are derived and rebuildable. Audit is append-only.
-Request: browser → authenticated API → policy check → domain service → DB/object store → audit → response.
-Worker: validate job scope → process idempotently → store result → audit/notify.
+Database stores structured records/metadata (`workspace_id` + RLS ready). Normalized join tables (`RecordRelation`, `EntityFileLink`) guarantee referential integrity; `JSONB` holds validated scalars/groups only. Object storage holds files. Secrets belong in a secret manager, never ordinary records or prompts. Search indexes and embeddings are derived, rebuildable and gated by synchronous `acl_epoch`. Audit is append-only (non-PII allowlist).
+Request: browser → authenticated API → policy + classification check → `If-Match` / `Idempotency-Key` check → domain service → DB/object store + `acl_epoch` bump → audit → response.
+Worker: validate job scope → process idempotently → update lineage/indexes → audit/notify.
 
 ## Security and reliability
-TLS; encryption at rest; secure sessions; CSRF protections where relevant; rate limits; validation; parameterized queries; upload scanning; signed short-lived downloads; least privilege; secret rotation; dependency scanning; bounded retries and dead-letter handling.
+TLS; encryption at rest; secure sessions; CSRF protections where relevant; rate limits; validation; magic-byte upload scanning; formula-injection neutralization; signed short-lived downloads; least privilege; secret rotation; dependency & secret scanning; automated DB↔S3 scrubber; WORM immutable manifest backups; bounded retries and dead-letter handling.
 
 ## Environments and scale
 Separate local, staging and production credentials/databases/storage. Never copy production personal data into development without sanitization. Begin with indexed queries, pagination, background jobs and object storage. Add cache, dedicated search, replicas or service separation only after measurement.

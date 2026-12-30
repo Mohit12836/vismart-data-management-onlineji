@@ -6,12 +6,12 @@ Professional, calm, clear, desktop-first for data work and responsive on mobile.
 Left navigation; top bar with global search, notifications, help and profile; breadcrumb/title/action row; main content; optional contextual panel. Show staging/production environment.
 
 ## Tables and forms
-Tables need search, filter chips, advanced filters, column chooser, sort, pagination, empty/loading/error/no-access states. Bulk selection shows count and requires preview. Export appears only when permitted.
-Forms use logical sections, required markers, inline validation, help, unsaved-change warning and explicit Save Draft/Submit for Review actions.
+Tables need search, filter chips, advanced filters, column chooser, sort, pagination, `SavedView`, empty/loading/error/no-access states. Bulk selection shows count, requires preview and offers time-bound Undo (`batch_id`). Export appears only when permitted and labels formula-safe exports clearly.
+Forms use logical sections, required markers, inline field + cross-field validation, help, unsaved-change warning, `409 Conflict` side-by-side diff dialog (never silent overwrite) and explicit Save Draft / Submit for Review actions.
 
 ## Record and resource details
-Record header: title, reference, category, lifecycle, verification, last update. Tabs: overview, fields, relationships, documents, knowledge, sources, verification, quality, versions and restricted activity.
-Skill screen: purpose/triggers; inputs; outputs; procedure; knowledge; prompts; tools; permissions; safety; examples; tests; evaluation; changelog.
+Record header: title, `public_ref`, category, lifecycle, verification (plus `Needs Review` auto-downgrade badge), quality severity badges (`blocker`/`warning`/`info`), `LegalHold` lock icon, classification pill, last update. Tabs: overview, fields, relationships, documents, knowledge, sources (field-level), verification, quality/waivers, versions and restricted activity.
+Skill screen: purpose/triggers; inputs; outputs; procedure; pinned knowledge/prompts/SOPs/tools (`ResourcePin` + upgrade-available badge); permissions; safety; examples; tests; evaluation; changelog.
 Prompt screen: purpose, body, variables/types, examples, expected output, constraints, compatibility notes, tests and version. Copy only; execution outside DMS MVP.
 
 ## Schema builder
