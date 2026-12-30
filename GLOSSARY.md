@@ -1,0 +1,19 @@
+# Glossary
+- Record: structured item stored under a category.
+- Category: configurable classification with its own schema.
+- Schema: fields and validation rules for a category.
+- Knowledge item: governed information article/reference.
+- Skill: reusable capability specification covering inputs, steps, outputs, dependencies and tests.
+- Prompt template: reusable instructions with declared variables and constraints.
+- SOP/Playbook: approved procedure and quality checklist.
+- Tool reference: metadata about a tool; not credentials.
+- Verification: human-reviewed decision supported by evidence.
+- Provenance: where information came from and how it changed.
+- Lifecycle: permitted statuses and transitions.
+- Audit event: append-only security-relevant action record.
+- Soft delete: reversible deletion marker subject to policy.
+- RPO: maximum acceptable data-loss window.
+- RTO: maximum acceptable recovery duration.
+- Semantic search: meaning-based retrieval; similarity is not proof.
+- Service account: non-human integration identity.
+- AI principal: AI runtime identity governed by explicit permissions.
