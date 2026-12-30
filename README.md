@@ -25,6 +25,8 @@ This repository documents a standalone Data Management System (DMS). It manages 
 - [17 Roadmap and testing](docs/17-roadmap-testing-decisions.md)
 - [18 Automation and error prevention](docs/18-automation-and-error-prevention.md)
 - [19 Marketing, content and channel playbooks](docs/19-marketing-content-and-channel-playbooks.md)
+- [20 SKILL.md template and import standard](docs/20-skill-md-import-standard.md)
+- [SKILL.md starter template](templates/skill-template/SKILL.md)
 - [Glossary](GLOSSARY.md)
 - [Contribution rules](CONTRIBUTING.md)
 

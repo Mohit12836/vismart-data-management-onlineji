@@ -8,6 +8,7 @@ Status: `Draft`, `In Review`, `Approved`, `Stale`, `Rejected`, `Archived`. Claim
 ## Skills Library
 A Skill describes a reusable capability. Required fields: ID/name; purpose; use cases; trigger conditions; typed inputs and validation; output schema and quality criteria; procedure; linked knowledge; prompts; SOPs; tools/dependencies; permission scopes; safety constraints; examples/edge cases; test cases; owner/status/`SkillVersion`/changelog.
 Lifecycle: `Draft → Review → Tested → Approved → Published → Deprecated`. Publication does not guarantee model execution quality; test in target runtime.
+Portable format & safe external import rules: see [`docs/20-skill-md-import-standard.md`](20-skill-md-import-standard.md) and [`templates/skill-template/SKILL.md`](../templates/skill-template/SKILL.md).
 
 ## Prompt Library
 Store name, purpose, category, prompt body, declared variables/types, required/optional flags, defaults, examples, expected output, constraints, model notes, tests, `PromptVersion` and approval. Use placeholders such as `{{business_name}}`, `{{task}}`, `{{location}}`, `{{language}}`, `{{output_format}}`, `{{source_material}}`. Automated secret/PII scanner blocks saving plaintext keys or private customer data inside reusable prompts.

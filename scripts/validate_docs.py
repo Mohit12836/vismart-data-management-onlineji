@@ -138,12 +138,72 @@ def check_requirements(errors: list[str]) -> int:
     return count
 
 
+SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+REQUIRED_SKILL_FRONTMATTER = (
+    "name",
+    "description",
+    "dms_version",
+    "status",
+    "owner",
+    "classification",
+    "automation_tier",
+)
+REQUIRED_SKILL_SECTIONS = (
+    "## Purpose & Scope",
+    "## Inputs & Outputs",
+    "## Procedure",
+    "## Anti-Rationalization",
+    "## Safety, Privacy & Guardrails",
+    "## Red Flags",
+    "## Verification Proof",
+    "## Examples & Edge Cases",
+    "## Changelog",
+)
+
+
+def check_skill_templates(errors: list[str]) -> int:
+    templates_dir = ROOT / "templates"
+    if not templates_dir.exists():
+        return 0
+    skill_files = sorted(templates_dir.rglob("SKILL.md"))
+    for path in skill_files:
+        rel = path.relative_to(ROOT)
+        text = path.read_text(encoding="utf-8")
+        if not text.startswith("---\n"):
+            errors.append(f"{rel}: missing YAML frontmatter opening '---'")
+            continue
+        end = text.find("\n---\n", 4)
+        if end == -1:
+            errors.append(f"{rel}: missing YAML frontmatter closing '---'")
+            continue
+        fm_text = text[4:end]
+        fm_keys: dict[str, str] = {}
+        for line in fm_text.splitlines():
+            if not line or line.startswith((" ", "\t", "#")):
+                continue
+            if ":" in line:
+                k, v = line.split(":", 1)
+                fm_keys[k.strip()] = v.strip().strip('"').strip("'")
+        for req in REQUIRED_SKILL_FRONTMATTER:
+            if not fm_keys.get(req):
+                errors.append(f"{rel}: missing or empty frontmatter key '{req}'")
+        name = fm_keys.get("name", "")
+        if name and not SKILL_NAME_RE.match(name):
+            errors.append(f"{rel}: invalid skill name '{name}' (must be lowercase-hyphen)")
+        body = text[end + 5 :]
+        for heading in REQUIRED_SKILL_SECTIONS:
+            if heading not in body:
+                errors.append(f"{rel}: missing required section '{heading}'")
+    return len(skill_files)
+
+
 def main() -> int:
     errors: list[str] = []
     md_files = iter_markdown_files(ROOT)
     check_links_and_secrets(md_files, errors)
     check_readme_index(errors)
     fr_count = check_requirements(errors)
+    skill_count = check_skill_templates(errors)
 
     ft_02 = extract_field_types(ROOT / "docs" / "02-functional-requirements.md", errors)
     ft_07 = extract_field_types(ROOT / "docs" / "07-categories-and-records.md", errors)
@@ -163,7 +223,8 @@ def main() -> int:
 
     print(
         f"OK: {len(md_files)} markdown files checked, {fr_count} FR IDs valid, "
-        f"{len(ft_02)} canonical field types synchronized, 0 broken links, 0 secret hits."
+        f"{len(ft_02)} canonical field types synchronized, {skill_count} SKILL.md template(s) valid, "
+        f"0 broken links, 0 secret hits."
     )
     return 0
 
