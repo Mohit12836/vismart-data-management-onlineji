@@ -123,5 +123,14 @@ Allowed statuses: `Proposed`, `Approved`, `In Development`, `Implemented`, `Defe
 - FR-093 | P0 | Proposed | Automated runtime guardrails and mistake-proofing rules documented in `docs/18-automation-and-error-prevention.md`.
 - FR-094 | P0 | Proposed | Automated CI/local documentation consistency check (`scripts/validate_docs.py`) preventing link, ID, status, field-type and secret errors.
 
+## Marketing, Content and Channel Playbooks (Library & Contracts Only)
+- FR-100 | P1 | Proposed | Governed `Campaign` and `Offer` catalog with validity dates, exact currency pricing, disclaimers and automatic expiry exclusion from active APIs.
+- FR-101 | P1 | Proposed | Governed `ContentAsset` / `ContentAssetVersion` and `BrandGuideline` library with media links, platform specs, rights/licensing, SHA-256 duplicate checks and multilingual copy.
+- FR-102 | P1 | Proposed | Governed `ServicePlaybook` / `ServicePlaybookVersion` defining intake guide, document checklist, payment milestone metadata, follow-up schedule, escalation triggers and pinned resource versions.
+- FR-103 | P0 | Proposed | Strict OTP zero-storage guardrail: playbooks define pre-OTP readiness messages and retry caps, while live OTP values are blocked from storage in DMS records, chats, prompts, logs, audit and backups.
+- FR-104 | P1 | Proposed | Governed `MessageTemplate` / `MessageTemplateVersion` (WhatsApp/SMS/Email/AI-Call scripts with variables, expiry and secret/PII scanning).
+- FR-105 | P1 | Proposed | `CommunicationPolicy` defining quiet hours (timezone-aware), frequency caps, AI disclosure, opt-out rules, no-guess/no-unilateral-refusal guardrails and `automation_tier` (`manual_only` → `connected_ecosystem`).
+- FR-106 | P2 | Proposed | Read-only `/api/v1` integration contracts for separate external tools (WhatsApp, AI Calling, Facebook/Social, Calculator, ERP, Task Manager) — zero direct execution or DB coupling inside DMS.
+
 ## Acceptance Criteria
 Unauthorized export or restricted read is denied at the API level; concurrent edits return `409 Conflict` instead of overwriting; schema changes cannot silently erase values; edited verified records downgrade automatically; failed/partial imports report every row with zero silent skips; restores create a new version; search and vectors revoke access immediately on ACL change or delete; CSV/XLSX exports neutralize formulas; AI suggestions never auto-verify or self-publish; `python3 scripts/validate_docs.py` exits `0`.

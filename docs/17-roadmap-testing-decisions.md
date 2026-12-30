@@ -37,5 +37,7 @@ Acceptance criteria pass; migrations & rollbacks reviewed; API/UI authorization 
 12. Expected users, records, files and average file size?
 13. Default workspace locale (`en-IN` vs `hi-IN`) & required translation languages?
 14. Currency rounding/FX source if multi-currency pricing comparisons are enabled?
+15. Default quiet hours (`Asia/Kolkata` window) & consent/opt-out rules for promotional vs transactional messages/AI calls?
+16. Initial `Campaign`, `ContentAsset` & `ServicePlaybook` categories (starting at `manual_only` Stage 1)?
 
 Work one phase at a time. Explain simply, show examples, obtain owner approval, then implement. Never call a feature complete until code and automated tests pass.

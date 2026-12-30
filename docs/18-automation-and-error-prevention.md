@@ -21,6 +21,8 @@ Goal: **make the right action automatic, make common mistakes impossible, and ke
 | Lifecycle & Retention | Auto-remind 30/7 days before review/expiry; resolve policy conflicts via `longest_wins`; block delete under `LegalHold` | Missed reviews, accidental legal deletion |
 | Audit & Privacy | Record append-only `AuditEvent` using non-PII allowlist; replay DSR erasure tombstones on every restore drill | PII stuck in audit logs or resurrected after restore |
 | Storage integrity | Scheduled DB↔S3 reconciliation scrubber + coordinated snapshot manifest + WORM backup lock | Missing files, silent corruption, ransomware loss |
+| Offers & content | Auto-expire `Offer`/`Campaign` after `valid_to` and exclude from `/offers/active` | External tools advertising outdated pricing or offers |
+| OTP & channels | Block live OTP-like values from DMS storage/logs; gate APIs with `automation_tier` & `CommunicationPolicy` quiet hours | Leaked OTPs, midnight calls/messages, premature auto-send |
 | Specs (this repo) | Run `scripts/validate_docs.py` locally & in CI on every push/PR | Broken links, duplicate `FR-###`, doc drift, committed secrets |
 
 ## 2. Safe defaults (super easy UX)
@@ -42,6 +44,7 @@ Even with maximum automation, a qualified human must explicitly approve:
 6. Permanent deletion, `LegalHold` placement/release and DSR erasure completion.
 7. `Confidential`/`Restricted` bulk exports or external AI transmission.
 8. Production data migrations & permission/role changes.
+9. Advancing a `ServicePlaybook` `automation_tier` (Stage 1 → 2 → 3 → 4) and publishing `MessageTemplate` / `Offer` / `CommunicationPolicy` changes.
 
 ## 4. Simple daily user experience ("no thinking required")
 - **One clear next step:** buttons match status (`Save Draft` → `Submit for Review` → `Verify` → `Approve` / `Publish`).

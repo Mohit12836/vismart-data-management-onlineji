@@ -24,6 +24,7 @@ This repository documents a standalone Data Management System (DMS). It manages 
 - [16 API contract](docs/16-api-integration-contract.md)
 - [17 Roadmap and testing](docs/17-roadmap-testing-decisions.md)
 - [18 Automation and error prevention](docs/18-automation-and-error-prevention.md)
+- [19 Marketing, content and channel playbooks](docs/19-marketing-content-and-channel-playbooks.md)
 - [Glossary](GLOSSARY.md)
 - [Contribution rules](CONTRIBUTING.md)
 

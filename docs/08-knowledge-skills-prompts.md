@@ -19,7 +19,7 @@ Keep separate from Skills and Prompts. SOP defines objective, scope, preconditio
 Store tool/vendor name, purpose, capabilities/actions, required scopes, input/output contract, limits, cost notes, status, docs URL and `secret_ref_id`. Never store plaintext tokens or passwords (auto-rejected on save). Runtime connections remain outside DMS.
 
 ## Version pinning & zero silent drift
-- When a `Skill`, `SOP` or `KnowledgeItem` moves to `Approved` / `Published`, its links to Prompts, Knowledge, SOPs and ToolReferences are recorded in `ResourcePin` pointing to **exact child versions**.
+- When a `Skill`, `SOP`, `ServicePlaybook` or `KnowledgeItem` moves to `Approved` / `Published`, its links to Prompts, Knowledge, SOPs, `MessageTemplate`, `Offer`, `BrandGuideline` and ToolReferences are recorded in `ResourcePin` pointing to **exact child versions**.
 - Publishing a new child version (e.g., `Prompt v4`) **never silently mutates** an already-published parent (`Skill v2` stays pinned to `Prompt v3`).
 - Instead, the system automatically raises a non-blocking **upgrade available** notification so an owner can review diffs, re-run tests and publish `Skill v3` intentionally.
 

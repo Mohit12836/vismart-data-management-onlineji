@@ -33,3 +33,7 @@
 - **Semantic search:** meaning-based retrieval; similarity is not proof.
 - **Service account:** non-human integration identity.
 - **AI principal:** AI runtime identity governed by explicit permissions.
+- **Content asset:** governed marketing/communication media and copy (`ContentAssetVersion`) with channel specs, rights and approval status.
+- **Service playbook:** approved rulebook (`ServicePlaybook`) defining intake guide, document checklist, payment milestone rules, OTP readiness/zero-storage rules, follow-up cadence and human-handoff triggers (read via API by external runtimes).
+- **Quiet hours:** approved local-time window during which external promotional/non-critical calls and messages are blocked.
+- **Automation tier:** per-service/channel rollout stage (`manual_only`, `copilot_draft`, `safe_auto`, `connected_ecosystem`) requiring owner approval to advance.

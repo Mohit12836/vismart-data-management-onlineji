@@ -51,6 +51,15 @@ Logical and constraint-level model; final PostgreSQL DDL migrations and benchmar
 - **ToolReference:** `id`, `workspace_id`, `name`, `vendor`, `capabilities`, `scopes`, `connection_type`, `secret_ref_id` (never plaintext secret), `limits`, `cost_notes`, `docs_url`, `status`, `version_number`.
 - **EvaluationCase:** `id`, `workspace_id`, `resource_type`, `resource_version_id`, `dataset_kind` (`synthetic`/`real_sanitized`), `license_or_rights`, `pii_scrubbed_by`, `input_fixture`, `expected_output`, `rubric`, `pass_criteria`, `last_result`, `evaluated_at`.
 
+### Marketing, Content and Channel Playbooks (Library Only)
+- **Campaign:** `id`, `workspace_id`, `public_ref`, `name`, `objective`, `target_regions[]`, `locale`, `start_at`, `end_at`, `status`, `owner_id`, `version_number`.
+- **Offer:** `id`, `workspace_id`, `service_record_id`, `title`, `pricing_numeric` (`NUMERIC(18,4)`), `currency_code`, `eligibility`, `exclusions`, `disclaimer`, `valid_from`, `valid_to`, `source_reference_id`, `status` (auto-flips to `Expired` after `valid_to`), `version_number`.
+- **ContentAsset / ContentAssetVersion:** `id`, `workspace_id`, `campaign_id`, `asset_type` (`post`/`caption`/`reel_script`/`banner`/`video`), `platform_specs`, `body`, `i18n_content`, `hashtags[]`, `cta`, `license_or_rights`, `classification`, `status`, `current_version_id`, `owner_id`, `version_number` (media linked via `EntityFileLink`).
+- **BrandGuideline:** `id`, `workspace_id`, `locale`, `tone_rules`, `greeting_closing`, `forbidden_claims[]`, `approved_terms[]`, `status`, `version_number`.
+- **ServicePlaybook / ServicePlaybookVersion:** `id`, `workspace_id`, `service_record_id`, `automation_tier` (`manual_only`/`copilot_draft`/`safe_auto`/`connected_ecosystem`), `intake_questions_json`, `doc_checklist_json`, `payment_milestones_json` (metadata only), `otp_rules_json` (**zero live OTP storage**), `followup_schedule_json`, `handoff_triggers_json`, `status`, `current_version_id`, `owner_id`, `version_number`.
+- **MessageTemplate / MessageTemplateVersion:** `id`, `workspace_id`, `channel` (`whatsapp`/`sms`/`email`/`ai_call`), `locale`, `external_template_id`, `body`, `variable_schema`, `category` (`transactional`/`promotional`/`otp_notice`), `review_due_at`, `status`, `current_version_id`, `version_number`.
+- **CommunicationPolicy:** `id`, `workspace_id`, `timezone` (e.g., `Asia/Kolkata`), `quiet_hours_promo`, `quiet_hours_transactional`, `max_followups_per_day`, `opt_out_keywords[]`, `ai_disclosure_text`, `no_guess_handoff_enabled`, `no_unilateral_refusal`, `status`, `approved_by`, `version_number`.
+
 ### Quality, Verification, Privacy & Operations
 - **QualityRule:** `id`, `workspace_id`, `category_id`, `rule_key`, `rule_type` (`field`/`cross_field`/`cross_record`/`duplicate`/`freshness`), `severity` (`blocker`/`warning`/`info`), `expression_json`, `active`.
 - **QualityIssue:** `id`, `workspace_id`, `entity_type`, `entity_id`, `field_key`, `rule_id`, `issue_type`, `severity`, `status` (`open`/`in_progress`/`waived`/`resolved`), `detected_at`, `assigned_to`, `resolved_by`, `resolved_at`, `details_json`.

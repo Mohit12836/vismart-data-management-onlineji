@@ -15,6 +15,7 @@ DMS is independently usable. Other VISMART products integrate strictly through a
 - Records & relations: `GET/POST /records`; `GET/PATCH /records/{id}`; `GET /records/{id}/versions`; `GET/POST /records/{id}/relationships`; `GET /records/{id}/quality-issues`
 - Resources: `GET /knowledge`; `GET /skills`; `GET /prompts`; `GET /sops` (including pinned version references)
 - Documents: `GET /documents/{id}/metadata`; `POST /documents/{id}/download-link` (short-lived signed URL)
+- Marketing, content & channel playbooks (library only): `GET /campaigns`; `GET /offers/active`; `GET /content-assets`; `GET /brand-guidelines`; `GET /service-playbooks`; `GET /message-templates`; `GET /communication-policies` *(APIs **reject/never store** live OTP values)*
 - Quality/Verification: `GET /quality/issues`; `POST /verifications`
 - Bulk/IO: `POST /imports`; `GET /imports/{job_id}`; `POST /batches/{batch_id}/undo`; `POST /exports`
 - Governance (restricted): `GET /audit/events`; `POST /privacy-requests`; `GET /legal-holds`
@@ -22,8 +23,8 @@ DMS is independently usable. Other VISMART products integrate strictly through a
 Final API design requires threat modeling, rate-limit sizing and authorization review.
 
 ## Future webhooks
-`record.created`, `record.updated`, `record.verified`, `record.verification_invalidated`, `record.merged`, `record.archived`, `knowledge.published`, `skill.published`, `prompt.updated`, `document.processed`, `source.invalidated`, `import.completed`, `quality.blocker_detected`, `retention.expiring`.
-Use HMAC signatures, timestamps, replay protection, exponential backoff retries, dead-letter queue and endpoint verification. Never include `Restricted` plaintext payloads in webhooks (send entity ID + change type; consumer fetches with authorized API).
+`record.created`, `record.updated`, `record.verified`, `record.verification_invalidated`, `record.merged`, `record.archived`, `knowledge.published`, `skill.published`, `prompt.updated`, `content.published`, `offer.expired`, `playbook.published`, `policy.updated`, `document.processed`, `source.invalidated`, `import.completed`, `quality.blocker_detected`, `retention.expiring`.
+Use HMAC signatures, timestamps, replay protection, exponential backoff retries, dead-letter queue and endpoint verification. Never include `Restricted` plaintext payloads or OTP values in webhooks (send entity ID + change type; consumer fetches with authorized API).
 
 ## Integration boundary
 Separate future consumers may include Business Management, CRM, Marketing, Finance, Automation and AI Agent Management. They own their workflows; DMS exposes authorized data/resource APIs only.
