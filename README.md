@@ -27,3 +27,6 @@ This repository documents a standalone Data Management System (DMS). It manages 
 - [Contribution rules](CONTRIBUTING.md)
 
 These are planning specifications, not a claim that the software is implemented. Mark requirements Proposed, Approved, In Development, Implemented, Deferred or Deprecated. Build one phase at a time and obtain owner approval before moving forward.
+
+## Business operating model (separate from the DMS)
+The DMS remains the governed data/knowledge product. VISMART's customer-facing managed-solutions business model is documented separately: [Business Model & Operating Blueprint](business-model/README.md). VISMART takes customer orders, selects qualified experts/vendors, manages delivery and quality, and coordinates after-sales support; it is not merely a directory or lead marketplace.
